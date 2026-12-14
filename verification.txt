@@ -1,0 +1,67 @@
+﻿Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+998f2f868b7c25072f5e3a60c2015cc392ec8d0b7086824cd99c49d52457cec0 ShiftedCore.lean
+Running lean -j3 -DwarningAsError=true -o ShiftedCore.olean ShiftedCore.lean
+'Shifted.convergent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.hit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 10.7 seconds
+9e0bd61d0ca4043d5fa941f02f566f8487f8121d8d0bc15fd225fe7eedbd519c Mixed.lean
+Running lean -j3 -DwarningAsError=true -o Mixed.olean Mixed.lean
+'Shifted.ordinary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.shifted_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.simultaneous_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shifted.strong_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 12.2 seconds
+fe8d05530a833d16d566aec23e3bf9eaf0cecd8ffe4205b85558305ed0de1ff3 Specs.lean
+Running lean -j3 -DwarningAsError=true -o Specs.olean Specs.lean
+
+Completed in 11.0 seconds
+1e0ce936079b0c608c1dbb29987023f4f3220d81a330ccbde02977ff6d643aec MapBase.lean
+Running lean -j3 -DwarningAsError=true -o MapBase.olean MapBase.lean
+
+Completed in 11.4 seconds
+4b005dba00cb346c19d336d9b3bc4d076f922bbe9e071e682acaeee5c09bf13b Map.lean
+Running lean -j3 -DwarningAsError=true -o Map.olean Map.lean
+'Direct.exists_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 13.6 seconds
+3c08fa16982709ef225105fcffa05483a8d5892b38658830021f3890ae6fce27 Sum.lean
+Running lean -j3 -DwarningAsError=true -o Sum.olean Sum.lean
+'Direct.cost_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 13.9 seconds
+b1b4f323596ef0c447ded8c16197c9de12c17cfbafc922e716f457b11750ff98 Count.lean
+Running lean -j3 -DwarningAsError=true -o Count.olean Count.lean
+'Direct.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 13.0 seconds
+397d3aad1ff8a86f2f240383053e305564aa384732e336df6c59bf592a5bd2ec Sieve.lean
+Running lean -j3 -DwarningAsError=true -o Sieve.olean Sieve.lean
+'Direct.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.prime_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 12.0 seconds
+b405c3fd96c6a902f830c516b4f459facca2001d2b74d4643bff464bd8fc6f03 Inverse.lean
+Running lean -j3 -DwarningAsError=true -o Inverse.olean Inverse.lean
+'Direct.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.dim_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 11.2 seconds
+b3a16ea290e6edb0cb6c217cfc2c9da1f7bb8ffa87a7bbd20193b465fb05fdb2 Prediction.lean
+Running lean -j3 -DwarningAsError=true -o Prediction.olean Prediction.lean
+'Direct.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 11.3 seconds
+9ea0aab7d04cd91d6e7dbc21f3f9eeb9e4f38164eed5d2d8fb985f7baa51ae2e Definitions.lean
+Running lean -j3 -DwarningAsError=true -o Definitions.olean Definitions.lean
+'Direct.padic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.classical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 11.1 seconds
+d1551cb169324783599752c773f2d0e510ccb899a18b5f6d1a3ea945c9cf9618 BHV.lean
+Running lean -j3 -DwarningAsError=true -o BHV.olean BHV.lean
+def Direct.tau : (ℕ → ℝ) → ℝ → ℝ≥0∞ :=
+fun w x => sSup (ENNReal.ofReal '' {v | {q | 0 < q ∧ w q * nearest (↑q * x) ≤ ↑q ^ (-v)}.Infinite})
+def Direct.nearest : ℝ → ℝ :=
+fun t => |t - ↑(round t)|
+Direct.bhv (p : ℕ) (hp : Nat.Prime p) : dimH {x | tau (fun x => 1) x < tau (fun q => ↑(padicNorm p ↑q)) x} = 1
+'Direct.bhv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completed in 10.8 seconds
+Final theorem axiom check passed.
+Running leanchecker -v --fresh BHV
+replaying BHV with --fresh
+Completed in 357.5 seconds
+Kernel replay passed.

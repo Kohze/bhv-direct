@@ -1,0 +1,244 @@
+\input{style}
+\hypersetup{pdftitle={Ordinary and mixed approximation exponents differ on a set of full dimension},
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdfsubject={Diophantine approximation and Hausdorff dimension},
+ pdfkeywords={mixed approximation exponents, p-adic norm, Hausdorff dimension, Lean 4}}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\meas}{\lambda^*}
+\newcommand{\ts}{\tau_p}
+\title{Ordinary and mixed approximation exponents\\differ on a set of full dimension}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+For each prime $p$, we prove that the real numbers with mixed
+approximation exponent strictly larger than their ordinary exponent
+form a set of Hausdorff dimension one. This proves a prediction of
+Bugeaud, Haynes and Velani. We compress intervals toward a sparse
+sequence of nested grids of prime-power denominator. Counting the
+possible determinants of a grid point and an ordinary rational
+approximation bounds the exceptional set in the original parameter
+interval. The proof is formalized in Lean~4.
+\end{abstract}
+
+\section{The strict inequality}
+
+Write $\nn{x}=\min_{z\in\Z}|x-z|$ and $|q|_p=p^{-\nu_p(q)}$ for
+positive integers $q$. For $x\in\R$ define
+\[
+\begin{aligned}
+ \tau(x)&=\sup\{v\in\R:\nn{qx}\le q^{-v}\text{ for infinitely many }q\ge1\},\\
+ \ts(x)&=\sup\{v\in\R:|q|_p\nn{qx}\le q^{-v}\text{ for infinitely many }q\ge1\}.
+\end{aligned}
+\]
+Both suprema lie in $[0,\infty]$. Bugeaud, Haynes and Velani
+\cite[Section 4.2]{BHV} predicted the following equality.
+
+\begin{theorem}\label{prediction}
+For every prime $p$,
+\[
+                 \HH\{x\in\R:\ts(x)>\tau(x)\}=1.
+\]
+\end{theorem}
+
+We prove a quantitative separation. The small parameter $a$ controls
+the distortion accumulated before a given grid.
+
+\begin{proposition}\label{quantitative}
+Suppose $\delta,a>0$, $a+4\delta<1$ and $1+a<v<1+\delta$.
+For every prime $p$,
+\[
+   \HH\{x\in\R:\tau(x)\le v,\ \ts(x)\ge 1+\delta\}
+                    \ge 1-a-4\delta .
+\]
+\end{proposition}
+
+Taking $a=\delta/4$ and $v=1+\delta/2$, then letting $\delta$
+decrease to zero, proves Theorem~\ref{prediction}. The prime is
+fixed throughout each construction. The strict gap can depend on the
+point.
+
+
+
+\newpage
+\section{Compression toward nested grids}
+
+Fix the parameters of Proposition~\ref{quantitative}. Choose an integer
+$N>1+4\delta/a$ and put $M_i=p^{N^i}$ for $i\ge0$. In particular
+$M_i\mid M_{i+1}$ and $M_{i+1}=M_i^N$. For an integer $m\ge1$, set
+\[
+  A_m(x)=\frac{\lfloor mx\rfloor}{m},\qquad
+  C_m(x)=A_m(x)+m^{-\delta}\big(x-A_m(x)\big).
+\]
+On each half-open interval $[j/m,(j+1)/m)$ the map $C_m$ fixes the
+left endpoint and scales distances by $m^{-\delta}$. For $m>1$
+the map jumps upwards at each grid boundary.
+Starting with $F_0(t)=t$ for $0\le t\le1$, put
+\[
+       F_{i+1}=C_{M_i}\circ F_i,\qquad F(t)=\lim_{i\to\infty} F_i(t).
+\]
+The limit exists since $0\le F_{i+1}(t)\le F_i(t)$. At stage $i$
+let $j=\lfloor M_iF_i(t)\rfloor$. The point $j/M_i$ belongs to all
+later grids. Every later compression is increasing and fixes this
+point, so
+\begin{equation}\label{anchors}
+ \frac{j}{M_i}\le F(t)\le F_{i+1}(t)\le
+ \frac{j}{M_i}+M_i^{-1-\delta},\qquad 0\le F_i(t)-F(t)\le M_i^{-1}.
+\end{equation}
+In particular $\nn{M_i F(t)}\le M_i^{-\delta}$. As $|M_i|_p=M_i^{-1}$
+and $M_i\to\infty$, every image point has mixed exponent at least
+$1+\delta$.
+
+\subsection*{Two bounds on distances in the parameter interval}
+
+For $x\ge y$ the exact identity
+\[
+ m^\delta(C_m(x)-C_m(y))
+  = x-y+(m^\delta-1)(A_m(x)-A_m(y))
+\]
+gives $|C_m(x)-C_m(y)|\ge m^{-\delta}|x-y|$ by monotonicity of $A_m$.
+This also covers pairs of points in different grid intervals. Induction gives
+\[
+ |t-u|\le M_i^{a/4}|F_i(t)-F_i(u)|,
+ \qquad M_i^{a/4}M_i^\delta\le M_{i+1}^{a/4}.
+\]
+Indeed the second inequality follows from the choice of $N$, and the
+first holds initially since $M_0^{a/4}\ge1$.
+
+For any sufficiently large real $Q$, choose $i$ so that
+$M_i\le Q^4<M_{i+1}$. Write $M=M_i$, $B=M^\delta$ and
+$d=|F(t)-F(u)|$. Apply the preceding estimate at stage $i$, and
+then apply one more compression, retaining the factor $B$.
+Using \eqref{anchors} at both stages yields
+\begin{align}
+ |t-u|&\le Q^a(d+2/M),\label{coarse}\\
+ |t-u|&\le Q^a B(d+2/Q^4).\label{fine}
+\end{align}
+The first estimate is useful for all parameters that share a grid
+point. The second is useful for parameters whose images lie close
+to the same ordinary rational.
+
+\paragraph{Related work.}
+Han Yu gives a convergence criterion for ordinary approximation in
+terms of Fourier $\ell^1$ dimension in
+\href{https://arxiv.org/pdf/2101.05910\#page=6}{\emph{Rational points near self-similar sets}, Theorem~1.5}.
+The proof here counts integer pairs directly and is independent of
+that criterion.
+
+\newpage
+\section{Counting ordinary approximations}
+
+Let $\meas$ be Lebesgue outer measure on the parameter line. For
+each sufficiently large positive integer $q$, use $Q=q$ in
+\eqref{coarse}--\eqref{fine}, and put $h=q^{-v}$ and
+$g=\gcd(q,M)$. Consider
+\[
+ E_q=\{t\in[0,1]:\nn{qF(t)}\le h\}.
+\]
+If $t\in E_q$, there are integers $0\le j\le M$ and $z\in\Z$ with
+\[
+  |F(t)-j/M|\le (MB)^{-1},\qquad |qF(t)-z|\le h .
+\]
+Consequently the integer $r=qj-Mz$ is divisible by $g$ and satisfies
+\[
+     |r|\le R:=Mh+q/B .
+\]
+For a given $r$, all possible $j$ lie in a single residue class
+modulo $M/g$, by cancellation of $q/g$ modulo $M/g$. There are at
+most $g+1$ choices, including the endpoint $j=M$. Each determines $z$.
+Thus the number of pairs $(j,z)$ is at most
+\[
+        (2R/g+1)(g+1)\le 4R+2g .
+\]
+
+For each pair the set of parameters has diameter at most
+\[
+        D=\min\{4q^a/M,\ 4q^a B h/q\}.
+\]
+Indeed their image distances are bounded by $2/M$ using $j$, and by
+$2h/q$ using $z$. Apply \eqref{coarse} to the first estimate and
+\eqref{fine} to the second, noting that $q^{-4}\le h/q$ since $v<2$.
+A nonempty parameter set with this diameter is covered by an interval
+of length $2D$ centered at any of its points.
+
+Use the first bound for $D$ in $MhD$ and the second in $(q/B)D$
+and $gD$. The two main products satisfy
+\[
+     MhD\le 4q^ah,\qquad (q/B)D\le 4q^ah .
+\]
+Thus the factor $B$ cancels from the leading term. We obtain
+\begin{align*}
+ \meas(E_q)&\le (4Mh+4q/B+2g)\,2D\\
+ &\le 64q^a h +16gq^a B h/q\\
+ &\le 256\left(q^{a-v}+p^{\nu_p(q)}q^{a+4\delta-1-v}\right).
+\end{align*}
+The last step uses $B\le q^{4\delta}$ and the fact that $M$ is a
+power of $p$. We keep a loose constant to match the formal bound.
+
+The term involving $g$ accounts for exact coincidences. In fact,
+when $r=0$ the solutions are $(j,z)=k(M/g,q/g)$ for $0\le k\le g$.
+The count must allow both endpoints even when $M$ divides $q$.
+The next step sums their contribution using the valuation of $q$.
+
+\newpage
+\section{Summability and dimension}
+
+The first series converges because $a-v<-1$. For the second set
+$\sigma=1+v-a-4\delta>1$. Write each positive integer uniquely as
+$q=p^k u$ with $p\nmid u$. Then
+\[
+ \sum_{q\ge1}p^{\nu_p(q)}q^{-\sigma}
+ \le\left(\sum_{k\ge0}p^{k(1-\sigma)}\right)
+     \left(\sum_{u\ge1}u^{-\sigma}\right)<\infty .
+\]
+By countable subadditivity the limsup of the $E_q$ has outer
+measure zero. Its complement $S$ in $[0,1]$ has full measure.
+For every $t\in S$, the inequality $\nn{qF(t)}\le q^{-v}$ occurs
+only finitely often. The same holds for any larger exponent, so
+$\tau(F(t))\le v$.
+
+Set $s=1-a-4\delta>0$. If $d=|F(t)-F(u)|\le r$ for sufficiently
+small $r>0$, apply \eqref{fine} with $Q=1/r$. Since $B\le Q^{4\delta}$,
+\[
+        |t-u|\le r^{-a-4\delta}(r+2r^4)\le 3r^s.
+\]
+This proves injectivity by letting $r$ decrease to zero when $d=0$.
+Taking $r=d$ for small positive distances and increasing the
+constant for larger distances gives a globally $s$-Hölder inverse
+on $F([0,1])$. The Hausdorff dimension inequality for a Hölder map
+applied to this inverse gives
+\[
+       1=\HH S\le \frac{\HH F(S)}{s}.
+\]
+By \eqref{anchors} and the definition of $S$, the set $F(S)$ lies in
+the set of Proposition~\ref{quantitative}. This proves the proposition
+and hence Theorem~\ref{prediction}.\hfill$\square$
+
+\subsection*{Formal verification and scope}
+The \href{https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0}{Lean~4 proof and verification log (v1.0.0)}
+include the theorem \texttt{Direct.bhv}. It uses nearest-integer distance,
+Mathlib's $p$-adic norm and infinite sets of positive denominators.
+The construction allows ordinary exponent slightly above one.
+It gives no assertion of bad approximability or of a common set for all primes.
+
+\paragraph{AI disclosure.}
+OpenAI models, including Codex, helped develop the proof, search for
+counterexamples, review the literature, write and check the Lean
+formalization, and draft and revise the manuscript. Separate AI-assisted
+reviews tested individual proof steps. These checks do not constitute
+independent human peer review.
+
+\begin{thebibliography}{1}
+\small
+\bibitem{BHV} Y. Bugeaud, A. Haynes and S. Velani.
+\href{https://doi.org/10.1142/S1793042111004289}{Metric considerations concerning the mixed Littlewood conjecture}.
+\emph{International Journal of Number Theory} \textbf{7} (2011),
+593--609. See \href{https://arxiv.org/pdf/0909.3923\#page=12}{Section 4.2, arXiv:0909.3923}.
+\end{thebibliography}
+\end{document}

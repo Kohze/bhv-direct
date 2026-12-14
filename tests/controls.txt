@@ -1,0 +1,31 @@
+﻿Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+845ee469235247072e01efb12033d14363035b0ccbac061978a1db5d13924aa8 Statement.lean
+Running lean -j2 -DwarningAsError=true -o Statement.olean Statement.lean
+'Check.signed_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Running leanchecker -v Statement
+replaying Statement
+
+Signed statement replay passed.
+Expected errors for reversed comparison, uniform gap and absent weight.
+Running lean -j2 Mutations.lean
+Mutations.lean:5:42: error: Type mismatch
+  bhv 2 Nat.prime_two
+has type
+  dimH {x | tau (fun x => 1) x < tau (fun q => ↑(padicNorm 2 ↑q)) x} = 1
+but is expected to have type
+  dimH {x | P x < O x} = 1
+Mutations.lean:6:49: error: Type mismatch
+  bhv 2 Nat.prime_two
+has type
+  dimH {x | tau (fun x => 1) x < tau (fun q => ↑(padicNorm 2 ↑q)) x} = 1
+but is expected to have type
+  dimH {x | O x + 1 / 10 < P x} = 1
+Mutations.lean:7:57: error: Type mismatch
+  bhv 2 Nat.prime_two
+has type
+  dimH {x | tau (fun x => 1) x < tau (fun q => ↑(padicNorm 2 ↑q)) x} = 1
+but is expected to have type
+  dimH {x | O x < tau (fun x => 1) x} = 1
+
+All three deliberate mismatches rejected.
