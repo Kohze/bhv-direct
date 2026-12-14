@@ -12,7 +12,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
 {\small\textsuperscript{2}Cornell University}\\[3pt]
 {\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -125,11 +125,11 @@ point. The second is useful for parameters whose images lie close
 to the same ordinary rational.
 
 \paragraph{Related work.}
-Han Yu gives a convergence criterion for ordinary approximation in
-terms of Fourier $\ell^1$ dimension in
-\href{https://arxiv.org/pdf/2101.05910\#page=6}{\emph{Rational points near self-similar sets}, Theorem~1.5}.
-The proof here counts integer pairs directly and is independent of
-that criterion.
+Yu \cite[Theorem~1.5]{Yu} gives a convergence criterion for ordinary
+approximation when the Fourier $\ell^1$ dimension of a measure exceeds
+$1/2$. Chow and Yu \cite[Theorem~1.12]{CY} give an inhomogeneous
+criterion with the same threshold in dimension one. Here we control
+ordinary approximation by counting integer pairs directly.
 
 \newpage
 \section{Counting ordinary approximations}
@@ -184,12 +184,10 @@ power of $p$. We keep a loose constant to match the formal bound.
 The term involving $g$ accounts for exact coincidences. In fact,
 when $r=0$ the solutions are $(j,z)=k(M/g,q/g)$ for $0\le k\le g$.
 The count must allow both endpoints even when $M$ divides $q$.
-The next step sums their contribution using the valuation of $q$.
 
-\newpage
-\section{Summability and dimension}
-
-The first series converges because $a-v<-1$. For the second set
+\paragraph{Summability.}
+The first term in the bound for $\meas(E_q)$ is summable because $a-v<-1$.
+For the second, put
 $\sigma=1+v-a-4\delta>1$. Write each positive integer uniquely as
 $q=p^k u$ with $p\nmid u$. Then
 \[
@@ -197,6 +195,10 @@ $q=p^k u$ with $p\nmid u$. Then
  \le\left(\sum_{k\ge0}p^{k(1-\sigma)}\right)
      \left(\sum_{u\ge1}u^{-\sigma}\right)<\infty .
 \]
+
+\newpage
+\section{Hausdorff dimension}
+
 By countable subadditivity the limsup of the $E_q$ has outer
 measure zero. Its complement $S$ in $[0,1]$ has full measure.
 For every $t\in S$, the inequality $\nn{qF(t)}\le q^{-v}$ occurs
@@ -221,24 +223,40 @@ the set of Proposition~\ref{quantitative}. This proves the proposition
 and hence Theorem~\ref{prediction}.\hfill$\square$
 
 \subsection*{Formal verification and scope}
-The \href{https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0}{Lean~4 proof and verification log (v1.0.0)}
-include the theorem \texttt{Direct.bhv}. It uses nearest-integer distance,
-Mathlib's $p$-adic norm and infinite sets of positive denominators.
-The construction allows ordinary exponent slightly above one.
-It gives no assertion of bad approximability or of a common set for all primes.
+We formalized Theorem~\ref{prediction} as \texttt{Direct.bhv} in
+Lean~4 \cite{lean} with Mathlib \cite{mathlib}. The
+\href{https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0}{proof and verification log}
+are available on GitHub \cite{code}. The statement uses nearest-integer
+distance, the $p$-adic norm and infinitely many positive denominators.
+The construction allows $\tau(x)>1$ and does not establish bad
+approximability or a common set for all primes.
 
 \paragraph{AI disclosure.}
-OpenAI models, including Codex, helped develop the proof, search for
-counterexamples, review the literature, write and check the Lean
-formalization, and draft and revise the manuscript. Separate AI-assisted
-reviews tested individual proof steps. These checks do not constitute
-independent human peer review.
+OpenAI models, including Codex, helped develop and check the proof,
+formalize it in Lean, and draft the manuscript.
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{6}
 \small
+\setlength{\itemsep}{3pt}
 \bibitem{BHV} Y. Bugeaud, A. Haynes and S. Velani.
 \href{https://doi.org/10.1142/S1793042111004289}{Metric considerations concerning the mixed Littlewood conjecture}.
 \emph{International Journal of Number Theory} \textbf{7} (2011),
 593--609. See \href{https://arxiv.org/pdf/0909.3923\#page=12}{Section 4.2, arXiv:0909.3923}.
+\bibitem{Yu} H. Yu.
+\href{https://arxiv.org/pdf/2101.05910\#page=6}{Rational points near self-similar sets}.
+arXiv:2101.05910 (2021).
+\bibitem{CY} S. Chow and H. Yu.
+\href{https://arxiv.org/pdf/2412.12070v2\#page=5}{Simultaneous and multiplicative Diophantine approximation on missing-digit fractals}.
+arXiv:2412.12070v2 (2025).
+\bibitem{lean} L. de Moura and S. Ullrich.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language (system description)}.
+\emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699} (2021), 625--635.
+\bibitem{mathlib} The mathlib Community.
+\href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}.
+\emph{Proceedings of CPP 2020}, ACM (2020), 367--381.
+\bibitem{code} R. Gounder and S. Schmidt.
+\emph{Ordinary and mixed approximation exponents differ on a set of full dimension}.
+Lean~4 proof and verification log, v1.0.0 (2026).\newline
+\url{https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0}.
 \end{thebibliography}
 \end{document}

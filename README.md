@@ -4,7 +4,7 @@
 ¹ Vaionex Corporation · ² Cornell University  
 Correspondence via [robin@vaionex.com](mailto:robin@vaionex.com)
 
-[December 2026 preprint and Lean 4 sources, v1.0.0](https://github.com/Kohze/bhv-direct/releases/tag/v1.0.0)
+[Download the paper (PDF, 14 December 2026)](https://github.com/Kohze/bhv-direct/releases/download/v1.0.1/bhv-direct.pdf) | [Source files and checksums, v1.0.1](https://github.com/Kohze/bhv-direct/releases/tag/v1.0.1)
 
 For each fixed prime $p$, the set of real $x$ with $\tau_p(x)>\tau(x)$ has Hausdorff dimension one. This is the prediction in [Bugeaud, Haynes and Velani, Section 4.2](https://arxiv.org/pdf/0909.3923#page=12). Read the [four-page proof](output/pdf/direct.pdf) and inspect the [final Lean theorem](lean/BHV.lean).
 
