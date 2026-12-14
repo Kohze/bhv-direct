@@ -24,7 +24,9 @@ with tempfile.TemporaryDirectory(dir=root) as work:
     errors = re.findall(r"(?m)^.*(?:Overfull|Missing character|Package fontspec Warning:|LaTeX Warning:|LaTeX Font Warning:|undefined references|multiply defined|Package hyperref Warning:|destination with the same identifier).*$",log)
     if errors:
         raise RuntimeError("\n".join(errors))
-    shutil.copyfile(Path(work) / (name + ".pdf"), destination / (name + ".pdf"))
-    print("Built", destination / (name + ".pdf"))
+    filename = "Gounder-Schmidt-2026-Ordinary-and-Mixed-Approximation-Exponents.pdf" if name == "direct" else name + ".pdf"
+    output_pdf = destination / filename
+    shutil.copyfile(Path(work) / (name + ".pdf"), output_pdf)
+    print("Built", output_pdf)
 
 
